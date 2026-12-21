@@ -5,7 +5,7 @@ Exposes the NewsAgent Data news API (api.newsagentdata.com) as Model Context
 Protocol tools, so AI agents (Claude Desktop, Cursor, any MCP client) can query
 scored, classified Russian + English news natively.
 
-Auth: set NEWSAGENT_API_KEY in the environment (free key at
+Auth: set NEWSAGENT_API_KEY in the environment (request access at
 https://newsagentdata.com/signup/?plan=free). Public stats need no key.
 
 Run:  NEWSAGENT_API_KEY=xxx python newsagent_mcp.py   (stdio transport)

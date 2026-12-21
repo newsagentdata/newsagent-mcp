@@ -20,15 +20,44 @@ and audience, and de-duplicated.
 
 ## Setup
 
-1. Get a free API key: https://newsagentdata.com/signup/?plan=free
-2. Install deps: `pip install -r requirements.txt`
-3. Add to your MCP client config. **Claude Desktop** (`claude_desktop_config.json`):
+Use Python 3.10+ and a **dedicated virtual environment**. The server imports
+FastMCP from SDK 1.x. Use the same interpreter for pip and your client. For
+public coverage statistics, no key is needed. For private methods, request
+access at https://newsagentdata.com/signup/?plan=free (manual review).
+
+**Downloaded script / repair a previous SDK 2.x installation.** Create a new
+environment in the script directory; do not remove system packages. If you
+already have a dedicated venv, skip the first command and run the install and
+check using its interpreter. Restart the client after updating the command path.
+
+POSIX:
+```sh
+python3.12 -m venv .venv-news
+.venv-news/bin/python -m pip install "mcp>=1.30.0,<2" "httpx>=0.27.1"
+.venv-news/bin/python -m pip check
+```
+
+Windows PowerShell:
+```powershell
+py -3.12 -m venv .venv-news
+.\.venv-news\Scripts\python.exe -m pip install "mcp>=1.30.0,<2" "httpx>=0.27.1"
+.\.venv-news\Scripts\python.exe -m pip check
+```
+
+From the repository, using the venv's Python: `python -m pip install -r requirements.txt`
+or `python -m pip install .` (provides the `newsagent-mcp` executable). To select
+the direct versions selected for Docker, use
+`python -m pip install -c constraints.txt -r requirements.txt`.
+For a script-only install with this venv activated:
+`python -m pip install "mcp>=1.30.0,<2" "httpx>=0.27.1"`.
+
+Add to your MCP client config. **Claude Desktop** (`claude_desktop_config.json`):
 
 ```json
 {
   "mcpServers": {
     "newsagent": {
-      "command": "python",
+      "command": "/absolute/path/to/.venv-news/bin/python",
       "args": ["/absolute/path/to/newsagent_mcp.py"],
       "env": { "NEWSAGENT_API_KEY": "your_key_here" }
     }
@@ -38,7 +67,13 @@ and audience, and de-duplicated.
 
 **Cursor / Cline**: point the MCP server command at `newsagent_mcp.py` the same way, with `NEWSAGENT_API_KEY` in the env.
 
-4. Restart the client. The five tools appear automatically.
+On Windows use the absolute path ending in `.venv-news/Scripts/python.exe`.
+Omit `env` for the public-only test. Restart the client and verify all five tools.
+
+Docker, from this directory: `docker build --no-cache -t newsagent-mcp:local .`.
+Connect via `docker run --rm -i newsagent-mcp:local` (stdin open, no TTY).
+For private tools pass `-e NEWSAGENT_API_KEY` before the image name, inheriting
+the value only from your secure environment. Never pass a key at build time.
 
 ## Example prompts
 

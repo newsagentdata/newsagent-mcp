@@ -1,0 +1,3 @@
+# Tested direct versions, not a transitive lock.
+mcp==1.30.0
+httpx==0.29.0

@@ -3,13 +3,10 @@ FROM python:3.12-slim
 
 WORKDIR /app
 
-COPY requirements.txt ./
-RUN pip install --no-cache-dir -r requirements.txt
+COPY requirements.txt constraints.txt ./
+RUN python -m pip install --no-cache-dir -r requirements.txt -c constraints.txt && python -m pip check
 
 COPY newsagent_mcp.py ./
 
-# Provide your key at runtime: -e NEWSAGENT_API_KEY=...
-# (public stats work without a key; free key: https://newsagentdata.com/signup/?plan=free)
-ENV NEWSAGENT_API_KEY=""
-
+# Forward the key only at runtime (-e NEWSAGENT_API_KEY); public stats need none.
 CMD ["python", "newsagent_mcp.py"]
